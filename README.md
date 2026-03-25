@@ -46,10 +46,13 @@ An anonymous messaging platform built with Next.js, allowing users to send and r
 
 3. Create a `.env.local` file in the root directory and add the following environment variables:
    ```env
-   MONGODB_URI=your_mongodb_connection_string
-   NEXTAUTH_SECRET=your_nextauth_secret
-   NEXTAUTH_URL=http://localhost:3000
-   RESEND_API_KEY=your_resend_api_key
+MONGODB_URI=
+RESEND_API_KEY=
+NEXTAUTH_SECRET=
+OPENAI_API_KEY=
+GOOGLE_GENERATIVE_AI_API_KEY=
+SMTP_PASS=
+SMTP_USER=
    ```
 
 4. Run the development server:
