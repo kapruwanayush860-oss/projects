@@ -24,7 +24,7 @@
 // import { Separator } from '@radix-ui/react-separator'
 // import Link from 'next/link'
 // import { Loader2 } from 'lucide-react'
-// function page() {
+// function Page() {
 //   const [isLoading, setIsLoading] = React.useState(false)
 //   const form = useForm<z.infer<typeof messageSchema>>({
 //     resolver: zodResolver(messageSchema)
@@ -193,7 +193,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Separator } from '@radix-ui/react-separator'
 import Link from 'next/link'
 import { Loader2 } from 'lucide-react'
-function page() {
+function Page() {
   const [isSuggestLoading, setIsSuggestLoading] = React.useState(false)
   const [isSubmitting, setIsSubmitting] = React.useState(false)
   const form = useForm<z.infer<typeof messageSchema>>({
@@ -345,4 +345,4 @@ function page() {
   )
 }
 
-export default page
+export default Page

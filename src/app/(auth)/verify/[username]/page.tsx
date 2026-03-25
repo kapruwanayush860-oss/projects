@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Loader2 } from "lucide-react";
-function page() {
+function Page() {
   const form = useForm<z.infer<typeof verifySchema>>({
     resolver: zodResolver(verifySchema),
     defaultValues: {
@@ -48,7 +48,7 @@ function page() {
           router.replace("/sign-in");
         }
         setLoading(false);
-      } catch (error: any) {
+      } catch (error: unknown) {
         const axiosError = error as AxiosError<ApiResponseType>;
         toast("Verification Failed", {
           description:
@@ -96,4 +96,4 @@ function page() {
   );
 }
 
-export default page;
+export default Page;

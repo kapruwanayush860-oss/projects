@@ -13,7 +13,7 @@ import { toast } from 'sonner'
 import { useSession } from 'next-auth/react'
 import axios, { AxiosError } from 'axios'
 import ApiResponseType from '@/types/ApiResponse'
-function page() {
+function Page() {
   //getting session and username
   const { data: session } = useSession()
   const username = session?.user.username;
@@ -68,7 +68,7 @@ function page() {
     setMessages(messages.filter((message) => message._id !== messageid))
   }
   //function to fetch messages from api
-  const fetchMessages = useCallback(async (refresh: Boolean = false) => {
+  const fetchMessages = useCallback(async (refresh: boolean = false) => {
     setIsLoading(true)
     setIsSwitchLoading(false)
     try {
@@ -175,7 +175,7 @@ function page() {
                 <div className="flex items-center justify-between">
                   <div>
                     <h2 className="text-lg font-semibold text-purple-900">Messages</h2>
-                    <p className="text-sm text-purple-600">Anonymous messages you've received</p>
+                    <p className="text-sm text-purple-600">Anonymous messages you&apos;ve received</p>
                   </div>
                   <Button
                     variant="outline"
@@ -226,4 +226,4 @@ function page() {
 
 }
 
-export default page
+export default Page

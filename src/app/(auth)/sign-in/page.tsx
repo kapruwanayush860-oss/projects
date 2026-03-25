@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { signInSchema } from "@/schemas/signInSchema";
 import Logo from "@/components/Logo";
-export default function signup() {
+export default function Signup() {
   const router = useRouter();
 
   const [isSubmitting, setIsSubmitting] = useState(false);

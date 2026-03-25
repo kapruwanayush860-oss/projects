@@ -21,7 +21,7 @@ import { messageType } from "@/models/User";
 import axios from "axios";
 type MessageCardProps = {
   message: messageType;
-  onMessageDelete: (messageid: any) => void;
+  onMessageDelete: (messageid: string) => void;
 };
 
 function MessageCard({ message, onMessageDelete }: MessageCardProps) {
@@ -31,7 +31,7 @@ function MessageCard({ message, onMessageDelete }: MessageCardProps) {
         `/api/delete-message?messageid=${message._id}`
       );
       toast(response.data.message);
-      onMessageDelete(message._id);
+      onMessageDelete(String(message._id));
     } catch (error) {
       const axiosError = error as AxiosError<ApiResponseType>;
       toast("error", {

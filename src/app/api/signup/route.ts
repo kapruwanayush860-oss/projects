@@ -8,7 +8,7 @@ export async function POST(request:NextRequest) {
     await connectToDatabase();
     try {
         const { username, email, password } = await request.json();
-        let otp = Math.floor(100000 + Math.random() * 900000).toString();
+        const otp = Math.floor(100000 + Math.random() * 900000).toString();
         const existingVerifiedUserByUsername = await User.findOne({
             username,
             isVerified: true,

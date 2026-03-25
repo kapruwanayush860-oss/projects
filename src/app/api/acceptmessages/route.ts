@@ -40,7 +40,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         }, { status: 500 })
     }
 }
-export async function GET(req: NextRequest): Promise<any> {
+export async function GET(req: NextRequest): Promise<NextResponse> {
     await connectToDatabase();
     try {
         const session = await getServerSession(authOptions);

@@ -1,4 +1,4 @@
-import { User } from "@/models/User";
+import { User as UserModel } from "@/models/User";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import connectToDatabase from "@/lib/dbConnect";
@@ -14,26 +14,41 @@ export const authOptions: NextAuthOptions = {
         password: { label: "Password", type: "password" },
         identifier: { label: "Email or username", type: "text", placeholder: "jsmith@example.com or jsmith" },
       },
-      async authorize(credentials: any): Promise<any> {
+      async authorize(credentials) {
         try {
           await connectToDatabase();
 
-          const user = await User.findOne({
-            $or: [{ username: credentials.identifier }, { email: credentials.identifier }],
+          const identifier = credentials?.identifier;
+          const password = credentials?.password;
+
+          if (!identifier || !password) return null;
+
+          const user = await UserModel.findOne({
+            $or: [{ username: identifier }, { email: identifier }],
           });
 
           if (!user) {
             throw new Error(" user do not exist for given credentials")
           };
 
-          const isPasswordCorrect = await bcrypt.compare(credentials.password, user.password);
+          const isPasswordCorrect = await bcrypt.compare(password, user.password);
           if (!isPasswordCorrect) {
             throw new Error("incorrect password")
           };
 
-          return user
-        } catch (err: any) {
-          throw new Error(err)
+          const userId = String(user._id);
+
+          return {
+            _id: userId,
+            id: userId,
+            email: user.email,
+            username: user.username,
+            isVerified: user.isVerified,
+            isAcceptingMessages: user.isAcceptingMessage,
+          };
+        } catch (err: unknown) {
+          const message = err instanceof Error ? err.message : "Authentication failed";
+          throw new Error(message)
         }
       },
     }),

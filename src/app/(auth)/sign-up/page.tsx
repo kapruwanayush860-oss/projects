@@ -23,7 +23,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Logo from "@/components/Logo";
-export default function signup() {
+export default function Signup() {
   const router = useRouter();
   const [username, setUsername] = useState("");
   const [usernameUniqueMessage, setUsernameUniqueMessage] = useState("");
@@ -75,9 +75,9 @@ export default function signup() {
       setIsSubmitting(false);
     } catch (error) {
       const axiosError = error as AxiosError<ApiResponseType>;
-      // Default error message
-      let errorMessage = axiosError.response?.data.message;
-      ("There was a problem with your sign-up. Please try again.");
+      const errorMessage =
+        axiosError.response?.data.message ??
+        "There was a problem with your sign-up. Please try again.";
       toast("error in singup", {
         description: errorMessage,
         action: {
