@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ message: "Message sent successfully", success: true },
             { status: 200 }
         )
-    } catch (error) {
+    } catch {
         return NextResponse.json({ message: "Error sending message", success: false },
             { status: 500 }
         )

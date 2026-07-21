@@ -6,7 +6,6 @@ import { Switch } from '@/components/ui/switch'
 import { useForm } from "react-hook-form"
 import { zodResolver } from '@hookform/resolvers/zod'
 import { acceptingMessageInSchema } from '@/schemas/acceptMessageSchema'
-import { Separator } from '@/components/ui/separator'
 import { Button } from '@/components/ui/button'
 import { Loader2, RefreshCcw, Mail } from 'lucide-react'
 import { toast } from 'sonner'
@@ -43,7 +42,7 @@ function Page() {
       isAcceptingMessage: false
     }
   })
-  const { register, watch, setValue } = form
+  const { watch, setValue } = form
   const acceptMessages = watch('isAcceptingMessage')
   //function to handle switch change
   const handleSwitchChange = useCallback(async () => {
@@ -62,7 +61,7 @@ function Page() {
     } finally {
       setIsSwitchLoading(false)
     }
-  }, [toast, setValue, acceptMessages])
+  }, [setValue, acceptMessages])
   //function to handle message delete by passing message id
   const handleDeleteMessage = (messageid: string) => {
     setMessages(messages.filter((message) => message._id !== messageid))
@@ -89,7 +88,7 @@ function Page() {
       setIsLoading(false)
       setIsSwitchLoading(false)
     }
-  }, [toast])
+  }, [])
   //function to fetch accept messages status from api used in useEffect
   const fetchAcceptMessages = useCallback(async () => {
     setIsSwitchLoading(true)
@@ -106,13 +105,13 @@ function Page() {
     } finally {
       setIsSwitchLoading(false)
     }
-  }, [toast, setValue])
+  }, [setValue])
 
   useEffect(() => {
     if (!session || !session.user) return;
     fetchMessages();
     fetchAcceptMessages();
-  }, [fetchMessages, fetchAcceptMessages, session, setValue, toast])
+  }, [fetchMessages, fetchAcceptMessages, session])
 
   return (
     <div className="min-h-screen bg-purple-50">
@@ -157,7 +156,6 @@ function Page() {
                     <p className="text-sm text-purple-600">Allow others to send you messages</p>
                   </div>
                   <Switch
-                    {...register('isAcceptingMessage')}
                     checked={acceptMessages}
                     onCheckedChange={handleSwitchChange}
                     disabled={isSwitchLoading}

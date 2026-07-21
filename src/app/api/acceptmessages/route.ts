@@ -4,7 +4,6 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "../auth/[...nextauth]/options";
 import mongoose from "mongoose";
 import connectToDatabase from "@/lib/dbConnect";
-import ApiResponseType from "@/types/ApiResponse";
 export async function POST(req: NextRequest): Promise<NextResponse> {
     await connectToDatabase();
     try {
@@ -40,7 +39,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         }, { status: 500 })
     }
 }
-export async function GET(req: NextRequest): Promise<NextResponse> {
+export async function GET(): Promise<NextResponse> {
     await connectToDatabase();
     try {
         const session = await getServerSession(authOptions);

@@ -48,7 +48,7 @@ export default function Signup() {
         router.replace("/dashboard");
       }
       setIsSubmitting(false)
-    } catch (error) {
+    } catch {
       toast("error while signing in");
       setIsSubmitting(false)
     }

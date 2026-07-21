@@ -44,7 +44,7 @@
 import { google } from '@ai-sdk/google';
 import { generateText } from 'ai';
 import { NextResponse } from 'next/server';
-export async function GET(req: Request) {
+export async function GET() {
   try {
     const { text } = await generateText({
       model: google('gemini-2.5-flash'),
@@ -52,7 +52,13 @@ export async function GET(req: Request) {
     });
     return NextResponse.json({ text });
   } catch (error) {
-    console.log(error);
-
+    console.error('Error in chat API:', error);
+    return NextResponse.json(
+      {
+        success: false,
+        message: 'Failed to fetch suggested messages. Please try again later.',
+      },
+      { status: 500 }
+    );
   }
 }

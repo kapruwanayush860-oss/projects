@@ -44,11 +44,11 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-export default async ({ username, otp, email }: SendVerificationEmailParams): Promise<ApiResponseType> => {
+const sendVerificationEmail = async ({ username, otp, email }: SendVerificationEmailParams): Promise<ApiResponseType> => {
     try {
         const html = await render(VerificationEmailTEmplate({ username, otp }));
        const result= await transporter.sendMail({
-            from: 'kapruwanayush860@gmail.com',
+            from: process.env.SMTP_USER,
             to: email,
             subject: 'secrecy Verification Code',
              html,
@@ -61,3 +61,5 @@ export default async ({ username, otp, email }: SendVerificationEmailParams): Pr
         return { success: false, message: 'Failed to send verification email.' };
     }
 };
+
+export default sendVerificationEmail;

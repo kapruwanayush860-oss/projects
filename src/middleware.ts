@@ -12,7 +12,9 @@ export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
 
   const isPublicPath =
-    path === "/sign-in" || path === "/sign-up" || path === "/verify";
+    path === "/sign-in" ||
+    path === "/sign-up" ||
+    path.startsWith("/verify");
 
   // If user is logged in and tries to access sign-in or sign-up → redirect to home
   if (isPublicPath && token) {
@@ -29,5 +31,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/dashboard/:path*", "/sign-in", "/sign-up", "/verify"],
+  matcher: ["/", "/dashboard/:path*", "/sign-in", "/sign-up", "/verify/:path*"],
 };

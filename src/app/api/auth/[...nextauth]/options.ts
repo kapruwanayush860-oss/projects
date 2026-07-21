@@ -36,6 +36,10 @@ export const authOptions: NextAuthOptions = {
             throw new Error("incorrect password")
           };
 
+          if (!user.isVerified) {
+            throw new Error("Please verify your account before signing in");
+          }
+
           const userId = String(user._id);
 
           return {

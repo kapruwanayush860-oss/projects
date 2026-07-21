@@ -1,7 +1,7 @@
 "use client";
 import { signUpSchema } from "@/schemas/signUpSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { toast } from "sonner";
@@ -31,7 +31,7 @@ export default function Signup() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const debounced = useDebounceCallback(setUsername, 700);
 
-  const checkUsernameUniqueness = async function () {
+  const checkUsernameUniqueness = useCallback(async () => {
     if (username) {
       setisCheckingUsername(true);
       setUsernameUniqueMessage("");
@@ -51,10 +51,10 @@ export default function Signup() {
         setisCheckingUsername(false);
       }
     }
-  };
+  }, [username]);
   useEffect(() => {
     checkUsernameUniqueness();
-  }, [username]);
+  }, [checkUsernameUniqueness]);
 
   const onsubmit = async function (data: z.infer<typeof signUpSchema>) {
     setIsSubmitting(true);
@@ -70,7 +70,7 @@ export default function Signup() {
         },
       });
       if (res.data.success) {
-        router.replace(`/verify/${username}`);
+        router.replace(`/verify/${data.username}`);
       }
       setIsSubmitting(false);
     } catch (error) {

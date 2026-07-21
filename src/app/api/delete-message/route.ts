@@ -4,6 +4,8 @@ import { NextRequest, NextResponse } from "next/server"
 import { getServerSession } from "next-auth"
 import { authOptions } from "../auth/[...nextauth]/options"
 import { User as nextUser } from "next-auth"
+import mongoose from "mongoose"
+
 export async function DELETE(req: NextRequest) {
     const url = new URL(req.url);
     const messageid = url.searchParams.get("messageid");
@@ -14,10 +16,19 @@ export async function DELETE(req: NextRequest) {
         return NextResponse.json({
             success: false,
             message: "unauthorized"
+        }, { status: 401 })
+    }
+    if (!messageid || !mongoose.Types.ObjectId.isValid(messageid)) {
+        return NextResponse.json({
+            success: false,
+            message: "Invalid message id"
         }, { status: 400 })
     }
     try {
-        const updateResult = await User.updateOne({ _id: _user._id }, { $pull: { messages: { _id: messageid } } })
+        const updateResult = await User.updateOne(
+            { _id: _user._id },
+            { $pull: { messages: { _id: new mongoose.Types.ObjectId(messageid) } } }
+        )
         if (updateResult.modifiedCount === 0) {
             return Response.json(
                 { message: 'Message not found or already deleted', success: false },

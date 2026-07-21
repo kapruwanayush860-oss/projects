@@ -20,15 +20,15 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
                 success: false,
                 message: "user already verified"
             }, {
-                status: 200
+                status: 400
             })
         }
-        const codeVerifyOrNot = code == userExist.verifyCode;
+        const codeVerifyOrNot = code === userExist.verifyCode;
         const codeExpiredOrNot = new Date(userExist.verifyCodeExpiry) > new Date()
 
         if (codeVerifyOrNot && codeExpiredOrNot) {
             userExist.isVerified = true;
-            userExist.save()
+            await userExist.save()
             return NextResponse.json(
                 { success: true, message: 'Account verified successfully' },
                 { status: 200 }

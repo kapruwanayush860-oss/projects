@@ -51,7 +51,7 @@ export async function POST(request:NextRequest) {
                 verifyCode: otp,
                 verifyCodeExpiry: expiryDate,
                 isVerified: false,
-                isAcceptingMessages: true,
+                isAcceptingMessage: true,
                 messages: [],
             });
             await newUser.save();

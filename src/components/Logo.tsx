@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye } from 'lucide-react';
 
 interface LogoProps {
   className?: string;

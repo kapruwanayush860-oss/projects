@@ -1,4 +1,4 @@
-import { string, z } from "zod"
+import { z } from "zod"
 export const userNameValidation = z.string()
     .min(5, "userName must be atleast of 2 characters")
     .max(20, "userName can be of atmost 20 characters")

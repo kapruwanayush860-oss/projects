@@ -1,5 +1,4 @@
 import React from "react";
-import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { X } from "lucide-react";
 import { toast } from "sonner";
 import { AxiosError } from "axios";
