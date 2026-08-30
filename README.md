@@ -2,6 +2,10 @@
 
 An anonymous messaging platform built with Next.js, allowing users to send and receive messages without revealing their identity. Share your unique link and discover what others have to say about you.
 
+# live link
+
+[Secrecy](https://secrecy-x47r.onrender.com)
+
 ## Features
 
 - **Anonymous Messaging**: Send messages without revealing your identity
